@@ -1,11 +1,13 @@
 # ASTERKARMA website
 
-Static HTML/CSS/JavaScript website for Cloudflare Pages.
+Sito statico HTML/CSS/JavaScript pronto per Cloudflare Pages.
 
-## Deploy
-Upload the contents of this folder to the `main` branch of the `zio-willy/asterkarma` GitHub repository, keeping `index.html`, `styles.css`, `script.js`, and `assets/` at the repository root.
+## Pubblicazione su Cloudflare Pages
+1. Carica questi file nella root del repository GitHub `zio-willy/asterkarma` (sovrascrivendo le versioni precedenti).
+2. Fai il commit sulla branch `main`.
+3. Cloudflare Pages/Workers rileverà il commit e avvierà il nuovo deploy automaticamente.
+4. Dopo il deploy, collega il dominio personalizzato `asterkarma.com` dalla sezione Domains del progetto Cloudflare.
 
-Then connect the repository to Cloudflare Pages. Build command: leave empty. Build output directory: `/` (or `.` if requested).
+Non serve un comando di build: il sito è statico.
 
-## Contact form
-The current form validates the fields and opens the visitor's default email app with a prepared message addressed to info@asterkarma.com. It does not send messages directly from the website. For server-side delivery without requiring the visitor to open an email app, connect a form backend or Cloudflare Pages Function later.
+Il modulo contatti apre il programma email dell'utente e prepara un messaggio indirizzato a `info@asterkarma.com`; per l'invio diretto dal sito servirà in seguito un servizio backend/form.
