@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#f6f7fb">
+  <title>Gestione progetti · ASTERKARMA</title>
+  <link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="ASTERKARMA, sito pubblico"><span class="brand-mark">✦</span><span>ASTERKARMA<small>GESTIONE PROGETTI</small></span></a>
+    <a class="public-link" href="/" target="_blank" rel="noopener">Apri il sito <span aria-hidden="true">↗</span></a>
+  </header>
+  <main class="layout">
+    <section class="intro"><div><p class="eyebrow">AREA RISERVATA</p><h1>I tuoi progetti,<br><span>in un solo posto.</span></h1><p class="subhead">Crea e aggiorna le schede del sito. Le nuove modifiche restano in bozza finché non scegli dove pubblicarle.</p></div><div class="stats" aria-live="polite"><div><strong id="total-count">—</strong><span>Progetti</span></div><div><strong id="active-count">—</strong><span>Attivi</span></div><div><strong id="upcoming-count">—</strong><span>In arrivo</span></div></div></section>
+    <div class="workspace">
+      <section class="panel list-panel"><div class="panel-head"><div><p class="eyebrow">CATALOGO</p><h2>Progetti</h2></div><button class="button secondary" id="new-project" type="button">＋ Nuovo</button></div><div class="filter-row" role="group" aria-label="Filtra i progetti"><button class="filter active" data-filter="all" type="button">Tutti</button><button class="filter" data-filter="draft" type="button">Bozze</button><button class="filter" data-filter="active" type="button">Attivi</button><button class="filter" data-filter="upcoming" type="button">In arrivo</button></div><div id="project-list" class="project-list" aria-live="polite"><p class="empty">Caricamento progetti…</p></div></section>
+      <section class="panel editor-panel"><div class="panel-head"><div><p class="eyebrow">SCHEDA PROGETTO</p><h2 id="editor-title">Nuovo progetto</h2></div><span class="status-pill draft" id="editor-status">BOZZA</span></div>
+        <form id="project-form">
+          <input type="hidden" id="project-id">
+          <div class="fields two"><label>Nome progetto<input id="title" name="title" required maxlength="80" placeholder="Es. Nuovo progetto"></label><label>Indirizzo breve<input id="slug" name="slug" required maxlength="80" placeholder="nuovo-progetto"></label></div>
+          <div class="fields two"><label>Categoria o sottotitolo<input id="category" name="category" maxlength="80" placeholder="CREATIVITY / DESIGN"></label><label>Link pubblico<input id="url" name="url" type="url" placeholder="https://esempio.com"></label></div>
+          <label>Descrizione<textarea id="description" name="description" rows="4" maxlength="420" placeholder="Racconta il progetto in poche righe."></textarea></label>
+          <div class="cover-field"><div><label for="cover">Immagine di copertina</label><p>La ritagliamo al centro e la adattiamo alla scheda. JPG, PNG o WebP.</p><input id="cover" type="file" accept="image/jpeg,image/png,image/webp"></div><div class="cover-preview" id="cover-preview"><span>ANTEPRIMA</span></div></div>
+          <input type="hidden" id="cover-data"><input type="hidden" id="cover-type">
+          <label class="publish-destination">Pubblica in<select id="publish-status"><option value="active">Progetti attivi</option><option value="upcoming">In arrivo</option></select></label>
+          <div class="form-actions"><button class="button secondary" type="submit" id="save-draft">Salva bozza</button><button class="button primary" type="button" id="publish">Pubblica</button><button class="button danger" type="button" id="withdraw" hidden>Ritira</button></div><p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </div>
+    <p class="footnote">Le bozze non compaiono sul sito pubblico. Puoi ritirare una scheda in qualsiasi momento: resterà salvata qui come bozza.</p>
+  </main>
+  <script defer src="/admin/admin.js"></script>
+</body>
+</html>
