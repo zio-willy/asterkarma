@@ -1,0 +1,18 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "asterkarma",
+  "main": "worker.js",
+  "compatibility_date": "2026-11-29",
+  "assets": {
+    "directory": "./",
+    "run_worker_first": ["/api/*", "/admin.html", "/", "/index.html"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "asterkarma-projects",
+      "database_id": "4d639f9f-8336-4bdb-94e2-ac5fab13c2d3",
+      "migrations_dir": "migrations"
+    }
+  ]
+}
