@@ -66,7 +66,7 @@ async function handleApi(request, env, ctx) {
   }
 
   if (path === "/api/admin/projects" && request.method === "GET") {
-    const { results } = await env.DB.prepare("SELECT id,title,slug,category,description,url,status,sort_order,cover_type,updated_at FROM projects ORDER BY status,sort_order,updated_at");
+    const { results } = await env.DB.prepare("SELECT id,title,slug,category,description,url,status,sort_order,cover_type,updated_at FROM projects ORDER BY status,sort_order,updated_at").all();
     return json(results.map(row => ({ ...row, cover: row.cover_type ? `/api/admin/image/${encodeURIComponent(row.id)}` : "" })));
   }
   if (path.startsWith("/api/admin/image/") && request.method === "GET") {
