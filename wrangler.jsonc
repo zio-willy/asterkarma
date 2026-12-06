@@ -5,6 +5,7 @@
   "compatibility_date": "2026-11-29",
   "assets": {
     "directory": "./",
+    "binding": "ASSETS",
     "run_worker_first": ["/api/*", "/admin.html", "/", "/index.html"]
   },
   "d1_databases": [
