@@ -51,7 +51,7 @@ async function handleApi(request, env, ctx) {
   const path = url.pathname;
   const publicRead = request.method === "GET" && path === "/api/projects";
   const publicImage = request.method === "GET" && path.startsWith("/api/image/");
-  if (!publicRead && !publicImage && !(await requireAdmin(request, env))) return json({ error: "Accesso amministrativo riciesto." }, 401);
+  if (!publicRead && !publicImage && !(await requireAdmin(request, env))) return json({ error: "Accesso amministrativo richiesto." }, 401);
 
   if (publicRead) {
     const { results } = await env.DB.prepare("SELECT id,title,slug,category,description,url,status,sort_order FROM projects WHERE status IN ('active','upcoming') ORDER BY status='upcoming',sort_order,created_at").all();
@@ -66,7 +66,7 @@ async function handleApi(request, env, ctx) {
   }
 
   if (path === "/api/admin/projects" && request.method === "GET") {
-    const { results } = await env.DB.prepare("SELECT id,title,slug,category,description,url,status,sort_order,cover_type,updated_at FROM projects ORDER BY status,sort_order,updated_at,");
+    const { results } = await env.DB.prepare("SELECT id,title,slug,category,description,url,status,sort_order,cover_type,updated_at FROM projects ORDER BY status,sort_order,updated_at");
     return json(results.map(row => ({ ...row, cover: row.cover_type ? `/api/admin/image/${encodeURIComponent(row.id)}` : "" })));
   }
   if (path.startsWith("/api/admin/image/") && request.method === "GET") {
