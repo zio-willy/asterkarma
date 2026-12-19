@@ -3,6 +3,31 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#07091f">
+<!-- Keep the homepage at its true top on fresh loads and reloads. Preserve deep links and Back/Forward. -->
+<style>html.initial-top { overflow-anchor: none; }</style>
+<script>
+(() => {
+  const navigation = performance.getEntriesByType('navigation')[0];
+  if (location.hash || navigation?.type === 'back_forward') return;
+  const root = document.documentElement;
+  root.classList.add('initial-top');
+  const canRestore = 'scrollRestoration' in history;
+  if (canRestore) history.scrollRestoration = 'manual';
+  let interacted = false;
+  const onInput = () => { interacted = true; };
+  const inputs = ['touchmove', 'wheel', 'pointerdown', 'keydown'];
+  inputs.forEach(type => window.addEventListener(type, onInput, { passive: true, once: true }));
+  window.addEventListener('pageshow', () => {
+    requestAnimationFrame(() => {
+      if (!interacted && !location.hash) window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      inputs.forEach(type => window.removeEventListener(type, onInput));
+      if (canRestore) history.scrollRestoration = 'auto';
+      if (document.fonts) document.fonts.ready.then(() => root.classList.remove('initial-top'));
+      else root.classList.remove('initial-top');
+    });
+  }, { once: true });
+})();
+</script>
 <meta name="description" content="ASTERKARMA è un universo indipendente di progetti, brand e idee in evoluzione.">
 <meta property="og:title" content="ASTERKARMA — A universe of ideas">
 <meta property="og:description" content="Progetti indipendenti. Idee senza confini.">
@@ -14,14 +39,14 @@
 </head>
 <body>
 <div class="space-scene" aria-hidden="true"><div class="nebula n1"></div><div class="nebula n2"></div><div class="nebula n3"></div></div>
-<header class="header">
+<header id="top" class="header">
 <a class="brand" href="#top"><img src="assets/asterkarma-logo.webp" alt="ASTERKARMA"></a>
 <button class="menu-toggle" aria-label="Apri menu" aria-expanded="false"><i></i><i></i></button>
 <nav class="nav"><a href="#projects">Portfolio</a><a href="#future">Orizzonti futuri</a><a href="#about">Visione</a><a class="nav-cta" href="#contact">Contatti ↗</a></nav>
 </header>
-<main id="top">
+<main>
 <section class="hero hero-centered wrap">
-<div class="hero-copy reveal"><p class="eyebrow">✦ &nbsp; A UNIVERSE OF IDEAS</p><h1 class="hero-slogan">Siamo la scintilla che dà vita alla <span>luce.</span></h1>
+<div class="hero-copy"><p class="eyebrow">✦ &nbsp; A UNIVERSE OF IDEAS</p><h1 class="hero-slogan">Siamo la scintilla che dà vita alla <span>luce.</span></h1>
 <div class="actions"><a class="button" href="#projects">Esplora il portfolio <b>↓</b></a><a class="plain-link" href="#about">Scopri ASTERKARMA ↗</a></div></div>
 <a class="scroll" href="#projects">SCROLL TO EXPLORE <span></span></a>
 </section>
@@ -51,6 +76,3 @@
 <footer class="footer wrap"><img src="assets/asterkarma-logo.webp" alt="ASTERKARMA"><p>Un universo indipendente di idee e progetti.</p><div><span>© <span id="year"></span> ASTERKARMA. Tutti i diritti riservati.</span><a href="#top">Torna all'inizio ↑</a></div></footer>
 <script src="script.js"></script>
 </body></html>
-
-
-
